@@ -1,0 +1,49 @@
+Decision Tree:
+	Split the data into subsets depending on the data that reduces the impurity in the best way
+	Regression -> MSE , MAE is used
+	Minimize the error with each split
+	There is no one single function for the entire dataset
+	Each leaf node has its own function
+	There are piece wise functions being made
+
+	Thresholds are candidate split points for each feature.
+	For each threshold:
+	The data is split into two groups (left and right).
+	The error in the target (usually variance or MSE) is calculated for both groups.
+	The best threshold is the one that minimizes the error after the split (or equivalently, maximizes variance reduction).
+
+Hyperparameters:
+	1.Criterion
+	2.Splitter
+	3.max_depth
+	4.min_samples_split
+	5.min_samples_leaf
+
+If there are few samples in the node or the leaf then the tree will overfit
+There should not be a lot of leaves either
+
+
+Ensemble:
+	Combining multiple weak learners to produce a more robust prediction
+1. Bagging:
+	The models are built in parallel 
+	There is different random sample for each model to learn from
+	At the end, mean of the preds is taken
+	(Bootstrap sampling is used so each model will see slightly different data)
+2. Boosting:
+	The models are made sequentially
+	The next model will learn from the mistake of the current model
+
+Hyperparameters:
+	n_estimators
+	criterion
+	max_depth
+	min_samples_split
+	min_samples_leaf
+	max_features
+	bootstrap
+	oob_score
+	random_state
+	n_jobs
+	max_samples -> How many samples to take when the bootstrap is on
+	

@@ -1,0 +1,43 @@
+These are the things that I am supposed to learn in fast API:
+FastAPI basics
+FastAPI() app object
+@app.get(), @app.post()
+Path & query parameters
+@app.get("/stocks/{ticker}")
+Query params like ?limit=100
+Request & response lifecycle
+How a request comes in
+How FastAPI sends JSON back
+Working with JSON responses
+Returning dictionaries
+Nested JSON (your stock results)
+File uploads
+UploadFile
+Reading CSV into pandas
+(critical for custom stocks)
+Running FastAPI
+uvicorn
+--reload
+Development vs production modes
+
+
+
+Pydantic models
+Response schemas
+Input validation
+(ensures clean API outputs for frontend)
+Startup & shutdown events
+@app.on_event("startup")
+Loading model + scaler once
+(huge performance boost)
+Dependency Injection
+Sharing model/scaler across endpoints
+Clean architecture
+Error handling
+HTTPException
+Proper error messages for frontend
+
+
+
+running the uvicorn:
+	uvicorn app.main:app --reload

@@ -1,0 +1,170 @@
+Project Goal
+You are building a Stock Volatility Predictor with the following features:
+Predict volatility for:
+Top stocks (from a predefined list, e.g., 15 or 345 tickers)
+Custom stocks uploaded by the user (CSV files)
+Provide advice and color indicators based on predicted volatility:
+Example: Green = safe, Red = high volatility
+Make the whole thing accessible via an API using FastAPI, so a frontend or other app can consume it easily.
+
+Project Structur:
+Proj X 22/
+│
+├─ app/
+│   ├─ __init__.py
+│   ├─ main.py          # FastAPI entry point
+│   ├─ pipelines/
+│   │   ├─ __init__.py
+│   │   ├─ core_pipeline.py
+│   │   ├─ top_stocks.py
+│   │   └─ custom_stocks.py
+│   ├─ data_processing/
+│   │   ├─ __init__.py
+│   │   └─ Volatility_Making_the_big_data_frame.py
+│   └─ modeling/
+│       ├─ __init__.py
+│       └─ Volatility_The_EDA.py
+└─ (other folders/files like Extra/)
+
+
+Pipelines:
+1.Core Pipeline
+Cleans data (nulls, duplicates)
+Handles outliers and skewness
+Scales and splits data
+Trains model (or uses pre-trained)
+Returns overall_volatility, advice, and color
+2.Top stocks pipeline:
+Core Pipeline
+Cleans data (nulls, duplicates)
+Handles outliers and skewness
+Scales and splits data
+Trains model (or uses pre-trained)
+Returns overall_volatility, advice, and color
+3.Custom Stock Pipeline
+Accepts a single stock CSV
+Cleans data, calculates metrics
+Passes it to process_single_stock
+
+FastAPI Integration
+a) main.py
+
+FastAPI() app created
+
+Endpoints defined:
+
+GET /top_stocks → Returns all top stocks
+
+POST /custom_stocks → Accepts CSV and returns one stock’s result
+
+b) Error handling
+
+HTTPException used for:
+
+File not CSV
+
+File empty
+
+Missing required columns
+
+Generic 500 error for unexpected errors
+
+c) Routes and Testing
+
+Swagger UI: http://127.0.0.1:8000/docs
+
+From here, you can test endpoints, upload CSVs, see responses
+
+Browser testing:
+
+Top stocks: http://127.0.0.1:8000/top_stocks
+
+(GET request)
+
+Custom stocks: Must be done via /docs with POST + CSV upload
+
+Current Issues Solved / Being Handled:
+Imports were failing → fixed by using app. prefix and proper __init__.py
+Plots running unexpectedly → solved by moving code into if __name__ == "__main__"
+FastAPI multipart error → need to install python-multipart to allow file uploads
+Server URLs confusion → clarified: /docs for Swagger, /top_stocks GET, /custom_stocks POST
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+my model_maker:
+
+def model_maker(x_train,y_train,length = 0):
+  from sklearn.ensemble import RandomForestRegressor
+  import pandas as pd
+
+  if length <= 50:  # Very small dataset
+        n_estimators = 15
+        max_depth = None
+        min_samples_split = 2
+        min_samples_leaf = 1
+        max_features = 'sqrt'
+        bootstrap = True
+        max_samples = None
+  elif length <= 200:  # Small dataset
+        n_estimators = 150
+        max_depth = 5
+        min_samples_split = 5
+        min_samples_leaf = 2
+        max_features = 0.8
+        bootstrap = True
+        max_samples = 0.8
+  elif length <= 500:  # Medium dataset
+        n_estimators = 200
+        max_depth = 10
+        min_samples_split = 20
+        min_samples_leaf = 10
+        max_features = 0.8
+        bootstrap = True
+        max_samples = 0.8
+  else:  # Large dataset
+        n_estimators = 200
+        max_depth = 10
+        min_samples_split = 100
+        min_samples_leaf = 50
+        max_features = 0.8
+        bootstrap = True
+        max_samples = 0.8    
+    
+
+  min_samples_split = min(min_samples_split, max(2, length // 2))
+  min_samples_leaf = min(min_samples_leaf, max(1, length // 4))
+    # Create the model
+  rf = RandomForestRegressor(
+        n_estimators=n_estimators,
+        max_depth=max_depth,
+        min_samples_split=min_samples_split,
+        min_samples_leaf=min_samples_leaf,
+        max_features=max_features,
+        bootstrap=bootstrap,
+        max_samples=max_samples,
+        n_jobs=-1,
+        random_state=42
+    )   
+    # Fit the model
+  rf.fit(x_train, y_train)
+  return rf
