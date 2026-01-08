@@ -1,6 +1,9 @@
 fastapi
 uvicorn[standard]
 pandas
+matplotlib
+seaborn
+scipy
 numpy
 scikit-learn
 yfinance
